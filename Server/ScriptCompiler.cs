@@ -167,6 +167,16 @@ namespace Server
 				return true;
 			}
 
+			// MONO/macOS: load externally precompiled scripts dll, bypassing the broken CodeDom bridge
+			if( File.Exists( "Scripts/Output/Scripts.CS.dll" ) && Environment.GetEnvironmentVariable( "UA_PRECOMPILED" ) == "1" )
+			{
+				assembly = Assembly.LoadFrom( "Scripts/Output/Scripts.CS.dll" );
+				if( !m_AdditionalReferences.Contains( assembly.Location ) )
+					m_AdditionalReferences.Add( assembly.Location );
+				Console.WriteLine( "done (precompiled)" );
+				return true;
+			}
+
 			if( File.Exists( "Scripts/Output/Scripts.CS.dll" ) )
 			{
 				if( cache && File.Exists( "Scripts/Output/Scripts.CS.hash" ) )

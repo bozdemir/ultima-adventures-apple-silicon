@@ -25,6 +25,9 @@ namespace Server.Accounting
 
 		public static bool Throttle_Callback( NetState ns )
 		{
+			if ( ns != null && ns.Address != null && IPAddress.IsLoopback( ns.Address ) )
+				return true;	// local play: never throttle loopback logins
+
 			InvalidAccountAccessLog accessLog = FindAccessLog( ns );
 
 			if ( accessLog == null )

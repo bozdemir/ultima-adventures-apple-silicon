@@ -1,0 +1,39 @@
+# ============================================================================
+#  Ultima Adventures (Apple Silicon) — .gitignore
+#  Keep the repo to buildable source + our arm64/macOS patches ONLY.
+# ============================================================================
+
+# ---- macOS ----
+.DS_Store
+
+# ---- COPYRIGHTED Ultima Online client data (EA / Broadsword) — NEVER PUBLISH ----
+#      The server needs its own map*/statics*/staidx* .mul files. Bring your own.
+Files/
+
+# ---- World saves & backups (CONTAIN ACCOUNT CREDENTIALS — accounts.xml) ----
+Saves/
+Saves.postdelete/
+Backups/
+
+# ---- Bundled third-party Windows tools + alternate RunUO copies (not needed) ----
+Utilities/
+
+# ---- Build outputs & compiler artifacts ----
+**/Output/
+*.exe
+*.pdb
+*.dll.goodbackup
+[Bb]in/
+obj/
+
+# ---- Logs ----
+Logs/
+*.log
+
+# ---- Editor / scratch / backup files ----
+*.NEW
+*.bak
+*.bak2
+*.bak3-nopatch
+*.orig-backup
+*.userprefs
